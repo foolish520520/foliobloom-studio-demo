@@ -80,10 +80,11 @@ python -m http.server 8000
 
 ## 发布到 GitHub Pages
 
-1. 本目录就是站点根目录，`index.html` 位于最外层。
-2. 提交到仓库后，打开仓库 **Settings → Pages**，将 **Source** 设为 **Deploy from a branch**，选择分支并指定包含本目录的路径（放在仓库根目录时选 `/(root)`）保存。
-3. 访问地址：文件在仓库根目录时为 `https://<用户名>.github.io/<仓库名>/`；保留 `studio-demo/` 这一层时为 `https://<用户名>.github.io/<仓库名>/studio-demo/`。
-4. 也可以直接把本目录拖到 Netlify、Vercel 或 Cloudflare Pages 做静态托管。
+1. 仓库根目录就是站点根目录，`index.html` 直接位于根目录，访问地址不带任何子目录。
+2. 仓库 **Settings → Pages** 已设为 **Deploy from a branch**：分支 `main`、文件夹 `/(root)`。
+3. 线上地址：<https://foolish520520.github.io/foliobloom-studio-demo/>。
+4. 每次向 `main` 推送（或网页提交）后，GitHub 会自动重新构建，通常 1 分钟内完成；页面 HTML 有约 10 分钟缓存，强制刷新可立即看到新版本。
+5. 也可以直接把本目录内容拖到 Netlify、Vercel 或 Cloudflare Pages 做静态托管。
 
 GitHub Pages 的可用性取决于账号方案和仓库可见性；公开页面上的 HTML/CSS/JS 可被访客访问。[Pages 文档](https://docs.github.com/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
