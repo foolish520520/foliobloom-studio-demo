@@ -3,10 +3,10 @@
 <style>
 :root{font-family:"Microsoft YaHei",system-ui,sans-serif;color:#233a31;background:#eff3ef;font-size:16px;--line:#dce5dd;--green:#32634d}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.45}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #30866b;outline-offset:3px}header{padding:18px 24px;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}header strong{font-size:20px}header span{font-size:14px;color:#64776a}.page{max-width:1560px;margin:20px auto;padding:0 18px}.intro h1{font-size:24px;margin:0 0 7px}.intro p{margin:0;color:#617468;line-height:1.6;font-size:14px}.layout{display:grid;grid-template-columns:255px minmax(0,1fr);gap:14px;margin-top:18px}.card{background:#fff;border:1px solid var(--line);border-radius:12px}.sidebar{padding:16px;height:max-content}.sidebar h2{font-size:15px;margin:0 0 10px}.toolbar{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.tool,.btn,.template{border:1px solid var(--line);border-radius:7px;background:#fff;color:#4c6253;padding:9px 10px;font-size:14px;min-height:38px}.tool.active,.template.active{background:#eaf5ed;border-color:#71a187;color:#225a41;font-weight:700}.swatch{display:block;width:24px;margin:0 auto 7px;border-top:2px solid #d34e43}.swatch.valley{border-color:#23845b;border-top-style:dashed}.swatch.mountain{border-color:#3167c8;border-top-style:dashed}.sep{height:1px;background:var(--line);margin:17px 0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.actions .wide{grid-column:1/-1}.status{background:#f0f6ee;border-radius:8px;padding:12px;font-size:14px;line-height:1.7;margin:12px 0;color:#42604b}.recognition{font-size:14px;line-height:1.7;color:#8b622d;background:#fff8e9;border-radius:8px;padding:12px;margin:12px 0}.templates{display:grid;gap:7px}.template{text-align:left}.template small{display:block;margin-top:4px;color:#7b887e;font-size:12px;font-weight:400}.snap{display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:12px 0}.snap select{font-size:14px;border:1px solid var(--line);border-radius:6px;padding:5px;background:#fff;color:#395742}.main{overflow:hidden;min-width:0}.mainhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;justify-content:space-between}.mainhead strong{font-size:16px}.mainhead small{font-size:13px;color:#7c897e}.fold-tools{padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);background:#f7faf6}.btn.primary{background:var(--green);color:#fff;border-color:var(--green)}.fold-tools label,.follow label{font-size:14px;display:flex;align-items:center;gap:6px}.follow{padding:10px 15px;border-bottom:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap}.work{display:grid;grid-template-columns:1.1fr 1fr;min-height:480px}.pane{min-width:0;position:relative;background-color:#f5f8f3;background-image:radial-gradient(#c4cec5 .7px,transparent .8px);background-size:18px 18px;padding:0 12px;display:flex;align-items:center;justify-content:center}.pane+.pane{border-left:1px solid var(--line);background:#fbfcfa}.panehead{position:absolute;top:14px;left:16px;right:16px;display:flex;align-items:center;justify-content:space-between;font-size:14px;gap:7px}.panehead button{padding:5px 8px;min-height:30px;font-size:13px}.paper-frame{width:100%;max-width:470px;aspect-ratio:1;margin:55px 0 40px}#paper{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.model-wrap{width:100%;max-width:470px;aspect-ratio:1;margin:55px 0 40px;touch-action:none;cursor:grab}#model,#modelFallback{width:100%;height:auto;aspect-ratio:1;display:block}#model[hidden],#modelFallback[hidden]{display:none}.caption{position:absolute;bottom:11px;left:12px;right:12px;text-align:center;font-size:12px;color:#748377}.angle{padding:16px;display:flex;align-items:center;gap:12px;border-top:1px solid var(--line)}.angle[hidden]{display:none}.angle label{font-size:14px;white-space:nowrap}.angle input{flex:1;min-width:70px;accent-color:var(--green)}.angle output{min-width:40px;font-weight:700}.limit{padding:0 16px 12px;font-size:13px;color:#788577}.summary{padding:12px 16px;border-top:1px solid var(--line);font-size:14px;color:#5d7161;line-height:1.6}.guide{margin-top:14px;padding:15px 17px;font-size:14px;line-height:1.9}.guide summary{cursor:pointer;font-weight:700}.guide ol{padding-left:24px;margin-bottom:8px}.guide p{color:#7a887c;margin:8px 0}.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:13px;color:#5d7263}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:22px;border-top:2px solid #d34e43}.legend .blue{border-color:#23845b;border-top-style:dashed}.legend .gold{border-color:#3167c8;border-top-style:dashed}.scope{font-size:13px;line-height:1.7;color:#7a887d;margin-top:12px}.local{font-size:12px;color:#7d8b80;line-height:1.6}.import{display:none}
 @media(max-width:1150px) and (min-width:701px){.layout{grid-template-columns:225px minmax(0,1fr)}.work{grid-template-columns:1fr}.pane{min-height:460px}.pane+.pane{border-left:0;border-top:1px solid var(--line)}}@media(max-width:700px){header{padding:14px 16px}header span{display:none}.page{padding:0 10px;margin-top:15px}.intro h1{font-size:22px}.layout{grid-template-columns:1fr}.sidebar{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}.draw-section{grid-column:1/-1}.sidebar .sep{display:none}.status,.recognition{margin:9px 0}.templates{grid-template-columns:1fr 1fr}.templates .template[data-id=blank]{grid-column:1/-1}.template small{display:none}.snap{margin:0}.work{grid-template-columns:1fr}.pane{min-height:370px;padding:0 5px}.pane+.pane{border-left:0;border-top:1px solid var(--line)}.fold-tools{gap:6px}.mainhead{flex-wrap:wrap}.guide{padding:12px}.scope{font-size:12px}}
-@media(max-width:700px){.layout{display:flex;flex-direction:column}.sidebar{display:contents}.sidebar>section{padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}.sidebar>.draw-section{order:0}.main{order:1}.sidebar>section:not(.draw-section){order:2}.sidebar .sep{display:none}}.workflow-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.workflow-head h2{font-size:18px;margin:0}.workflow-head p{font-size:14px;color:#617468}.workflow-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.workflow-actions label{display:flex;align-items:center;gap:6px}#paperWidthMm{width:76px;padding:7px;border:1px solid var(--line);border-radius:6px}#structureStatus{padding:12px;border-radius:8px;font-size:14px;line-height:1.7}.structure-ok{background:#eaf5ed}.structure-warn{background:#fff5df}#stepSelect{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px}#stepPanel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px}.inner-row{flex-wrap:wrap}.inner-row label{white-space:normal}.inner-row input{flex:1;min-width:90px}@media(max-width:700px){.workflow-head{align-items:flex-start;flex-direction:column}.workflow-head h2{font-size:17px}.angle{flex-wrap:wrap}.angle input{flex:1}.inner-row label{flex-basis:100%}}
-.step-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.step-views figure{margin:0;background:#f7faf6;border:1px solid var(--line);border-radius:8px;min-width:0}.step-views figcaption{font-size:13px;padding:8px}.step-views svg{display:block;width:100%;aspect-ratio:1}.step-views svg polygon{stroke:none}#stepPanel .workflow-actions{position:sticky;top:0;background:#fff;padding:5px 0;z-index:2}
-.oa-mode-bar{padding:14px 16px;background:#f0f7f2;border-bottom:1px solid var(--line)}.oa-mode-bar>strong{font-size:16px;color:#225a41}.oa-mode-bar>p{font-size:14px;line-height:1.6;margin:7px 0;color:#466453}.oa-mode-bar .workflow-actions{margin-bottom:0}.oa-mode-bar #structureStatus{padding:7px 0;background:none;font-size:14px}.oa-mode-bar #exitOA{margin-left:auto}.fold-tools[hidden]{display:none}#oaAngleRow{background:#f0f7f2}
-</style><link rel="stylesheet" href="paper-skin.css?v=paper-skin-5">
+@media(max-width:700px){.layout{display:flex;flex-direction:column}.sidebar{display:contents}.sidebar>section{padding:12px;background:#fff;border:1px solid var(--line);border-radius:10px}.sidebar>.draw-section{order:0}.main{order:1}.sidebar>section:not(.draw-section){order:2}.sidebar .sep{display:none}}.workflow-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.workflow-head h2{font-size:18px;margin:0}.workflow-head p{font-size:14px;color:#617468}.workflow-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.workflow-actions label{display:flex;align-items:center;gap:6px}#structureStatus{padding:12px;border-radius:8px;font-size:14px;line-height:1.7}.structure-ok{background:#eaf5ed}.structure-warn{background:#fff5df}#stepSelect{width:100%;padding:10px;border:1px solid var(--line);border-radius:6px}#stepPanel{margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:8px}.inner-row{flex-wrap:wrap}.inner-row label{white-space:normal}.inner-row input{flex:1;min-width:90px}@media(max-width:700px){.workflow-head{align-items:flex-start;flex-direction:column}.workflow-head h2{font-size:17px}.angle{flex-wrap:wrap}.angle input{flex:1}.inner-row label{flex-basis:100%}}
+.step-views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.step-views figure{margin:0;background:#f7faf6;border:1px solid var(--line);border-radius:8px;min-width:0}.step-views figcaption{font-size:13px;padding:8px}.step-views svg{display:block;width:100%;aspect-ratio:1}.step-views svg polygon{stroke:none}#stepPanel .workflow-actions{position:sticky;top:0;background:#f7e8d5;padding:5px 0;z-index:2}
+.oa-mode-bar{padding:14px 16px;background:#f0f7f2;border-bottom:1px solid var(--line)}.oa-mode-bar>strong{font-size:16px;color:#225a41}.oa-mode-bar>p{font-size:14px;line-height:1.6;margin:7px 0;color:#466453}.oa-mode-bar .workflow-actions{margin-bottom:0}.oa-mode-bar #structureStatus{padding:7px 0;background:none;font-size:14px}.oa-mode-bar #exitOA{margin-left:auto}.fold-tools[hidden]{display:none}
+</style><link rel="icon" type="image/png" sizes="56x56" href="assets/paper-ui/foliobloom-nav-icon.png"><link rel="stylesheet" href="paper-skin.css?v=compact-brand-1">
 <style>
   /* Moving temporarily takes precedence over the underlying editing tool. */
   .paper-studio .rail-tools:has(#skinPan.active) button.active:not(#skinPan) {
@@ -31,18 +31,28 @@
 <div class="snap"><label for="snap">原纸坐标吸附</label><select id="snap"><option value="10">10 格</option><option value="20">20 格</option><option value="0">不吸附</option></select></div>
 <div class="actions"><button class="btn" id="undo" title="Ctrl / ⌘ + Z">撤销</button><button class="btn" id="redo" title="Ctrl / ⌘ + Shift + Z">重做</button><button class="btn" id="clear">清空</button><button class="btn" id="selectMode">选择线段</button><button class="btn" id="deleteLine">删除所选</button><button class="btn" id="removePiece">移除纸片</button><button class="btn" id="restorePieces">放回纸片</button></div></section>
 <div class="sep"></div><section><h2>局部折痕检查</h2><div class="recognition" id="recognition" aria-live="polite"></div><div id="outlineChecks" class="local" aria-live="polite"></div><p class="local">按切线和折线检查轮廓；能否折起取决于连接关系。不会补画折痕或拉伸纸张。</p></section>
-<div class="sep"></div><section><h2>纸样</h2><div class="templates"><button class="template active" data-id="blank">空白画布<small>全部从自己画的线开始</small></button><button class="template" data-id="building">建筑立体书</button><button class="template" data-id="landscape">层叠山景</button><button class="template" data-id="flower">花卉贺卡</button></div></section>
+<div class="sep"></div><section><h2>纸样</h2><div class="templates"><button class="template active" data-id="blank">空白画布<small>全部从自己画的线开始</small></button></div></section>
 <div class="sep"></div><section><h2>保存自己的纸样</h2><div class="actions"><button class="btn" id="exportProject">保存 JSON</button><button class="btn" id="importProject">载入 JSON</button></div><input class="import" id="projectFile" type="file" accept=".json,application/json"><p class="local" id="saveStatus" role="status" aria-live="polite"></p><p class="local">JSON 文件保存在你的设备上，不会上传个人纸样。</p></section></aside>
 <section class="main card"><div class="mainhead"><strong id="workTitle">空白创作</strong><small>点击起点和终点，或按住拖动画线</small></div>
 <div class="fold-tools"><button class="btn" id="unfoldSheet">平铺到 0°</button><button class="btn" id="foldSheet">对折到 180°</button><button class="btn primary" id="liftFlap">翻起所画纸片</button><button class="btn primary" id="activateCreases" aria-pressed="false">按我画的折痕反折</button></div>
 <div class="follow"><label><input id="syncPaper" type="checkbox" checked>左侧跟随实际折叠</label><label><input id="drawFolded" type="checkbox" checked>切穿重叠纸层（完全对折时）</label></div>
 <div class="work"><div class="pane"><div class="panehead"><b id="paperHeading">当前纸面 · 0°</b><span id="cursorPosition"></span></div><div class="paper-frame"><svg id="paper" viewBox="0 0 400 400" aria-label="跟随折叠变形的可编辑纸面"></svg></div><div class="caption" id="paperPose">左侧与右侧同步折叠</div></div>
-<div class="pane"><div class="panehead"><b>立体观察 · 拖动旋转</b><button class="btn" id="viewReset">恢复视角</button></div><div class="model-wrap" id="modelWrap"><canvas id="model" aria-label="由手绘切线和折痕生成的立体纸张"></canvas><svg id="modelFallback" viewBox="0 0 400 400" aria-label="立体纸张兼容预览" hidden></svg></div><div class="caption">与左侧使用同一张纸、同一组切线和折痕</div></div></div>
+<div class="pane"><div class="panehead"><b>立体观察 · 拖动旋转</b><button class="btn" id="viewReset">恢复视角</button></div><div class="model-wrap" id="modelWrap"><canvas id="model" aria-label="由手绘切线和折痕生成的立体纸张"></canvas><svg id="modelFallback" viewBox="0 0 400 400" aria-label="立体纸张兼容预览" hidden></svg><svg id="modelPaperEdges" viewBox="0 0 400 400" aria-hidden="true">
+  <defs>
+    <filter id="modelSilhouette" color-interpolation-filters="sRGB">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="outer" />
+      <feFlood flood-color="#6b6255" flood-opacity=".75" result="ink" />
+      <feComposite in="ink" in2="outer" operator="in" result="edge" />
+      <feMerge><feMergeNode in="edge" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <g id="modelPaperInk"></g>
+</svg></div><div class="caption">与左侧使用同一张纸、同一组切线和折痕</div></div></div>
 <div class="angle"><label for="foldAngle">合拢角度</label><input id="foldAngle" type="range" min="0" max="180" step="1" value="0"><output id="angleValue">0°</output></div><div class="angle" id="secondFoldRow" hidden><label for="secondAngle">第二次对折</label><input id="secondAngle" type="range" min="0" max="180" value="0"><output id="secondValue">0°</output></div><div class="angle" id="localFoldRow" hidden><label for="localAngle">局部纸片</label><input id="localAngle" type="range" min="0" max="90" value="0"><output id="localValue">0°</output></div><div id="innerFoldControls" hidden></div><div class="limit" id="foldLimit"></div><div class="summary" id="lineCount"></div></section></div>
 <details class="guide card" open><summary>把画出的四边形从纸面翻出来</summary><ol><li>在展开纸面画三条连通的红色切线，剩下一条边用绿色谷折线连接。保留这条折边，纸片不会自动掉落。</li><li>这块纸可以跨过整纸中线，但保留的绿色折边需完整留在同一半张纸上。</li><li>先把整纸角度调到 0–90°，再点“翻起所画纸片”，或拖动“局部纸片”角度。纸片中原有的中线折痕会随纸片一起移动；用“纸片内部谷/山折”可单独调整它，点“跟随整纸”可恢复联动。翻起后暂不能继续合拢到 90°以上；请先放平纸片。</li><li>想挖掉一块纸，请用红线把轮廓全部切开，再点“移除纸片”。这与连着折边翻起是两个操作。</li></ol></details><details class="guide card"><summary>两次对折、切割、展开</summary><ol><li>在空白纸上画一条从左到右的谷折线，合拢到 180°。</li><li>在现在的半张纸面上，画一条从折边到外边的竖直谷折线。折痕会写入两层原纸，“第二次对折”角度随之出现。</li><li>把第二次对折调到 180°。选红色切割线，在四层纸上切出自己想要的直线轮廓。</li><li>先把第二次对折调回 0°，再展开第一次对折。四份切口留在原纸上；闭合或贯穿边缘的切口会形成独立纸片，可用“移除纸片”挖空。孔洞会一直保留，除非放回纸片或撤销。</li></ol><p>先支持两条互相垂直的整纸直折线。第二次折叠时请先放平局部小窗、停用纸带反折。要把小窗随整张纸一起折动，请使用“合拢角度”和“局部纸片”两个角度。</p></details><details class="guide card"><summary>如何自己画出可反折的纸带</summary><ol><li>选“谷折”，自己画一条贯穿纸张两边的整纸折线。只有这条线，也可以直接对折。</li><li>合拢到 180°，选“切割”，在折边向纸内画两刀。穿层切割会记录各层对应的切口；线的位置和深度由你决定。</li><li>平铺到 0°。自己连接两道切口的前端和后端，各画一条谷折线；再在纸带中间画一条山折线。整纸山折时，局部的谷、山方向相反。</li><li>三条局部折痕完整后，点击“按我画的折痕反折”。拖动合拢角度，两端连接、纸带和左侧画布会一起变化。</li></ol><p>也可以先在展开图上把切口与折痕全部画好。矩形、梯形或带折线轮廓的纸带均按实际轮廓检查；只有各连接边保持长度、能连续运动的折痕组合才允许反折。前后切入深度可以不同，中间折痕也可偏移；若不能完全合拢，角度上限会明确显示。</p><p>想只看展开纸样时，可以取消“左侧跟随实际折叠”；再次勾选即可回到当前折后纸面。纸面侧向太薄时，请稍微调整角度再落笔。</p></details>
 <div class="legend"><span><i></i>红实线：切开</span><span><i class="blue"></i>绿虚线：谷折</span><span><i class="gold"></i>蓝点划线：山折</span></div>
 <p class="local">拖动一次角度滑块算作一步操作，可撤销或重做。快捷键：Ctrl / ⌘ + Z 撤销，Ctrl / ⌘ + Shift + Z 重做。“平铺到 0°”会同时放平整纸和局部小窗。</p><p class="scope">支持交点自动连接、两次垂直整纸对折及穿层切割、闭合切口分离与移除，以及三边切开、一边保留折痕的局部翻片。翻片可以跨过整纸中线，保留的折边需完整位于中线一侧。折边本身跨中线、第三条整纸折轴、曲线折叠尚未支持。新增薄片贯穿相交检查采用1°采样，不能替代连续碰撞或厚板工艺验证。</p>
-<section id="fabricationPanel" class="guide card" aria-label="建筑结构检查与制作步骤"></section></main><script src="geometry.js?v=foliobloom-11"></script><script src="fold-geometry.js?v=foliobloom-11"></script><script src="paper-topology.js?v=foliobloom-11"></script><script src="paper-visibility.js?v=foliobloom-11"></script><script src="paper-mechanisms.js?v=foliobloom-11"></script><script src="paper-surface.js?v=foliobloom-11"></script><script src="paper-oa.js?v=foliobloom-11"></script><script src="paper-collision.js?v=foliobloom-11"></script><script src="paper-steps.js?v=foliobloom-11"></script><script src="app.js?v=foliobloom-12"></script><script src="paper-workflow.js?v=foliobloom-11"></script><script id="trialPattern" type="application/json">{"format":"paper-workbench","version":5,"lines":[{"kind":"valley","a":[200,0],"b":[200,400]},{"kind":"cut","a":[100,80],"b":[260,80]},{"kind":"cut","a":[100,320],"b":[260,320]},{"kind":"valley","a":[100,80],"b":[100,320]},{"kind":"mountain","a":[120,80],"b":[120,320]},{"kind":"valley","a":[140,80],"b":[140,320]},{"kind":"mountain","a":[160,80],"b":[160,320]},{"kind":"valley","a":[180,80],"b":[180,320]},{"kind":"mountain","a":[200,80],"b":[200,320]},{"kind":"valley","a":[260,80],"b":[260,320]}],"angle":0,"localAngle":0,"secondAngle":0,"innerAngles":{},"removedAreas":[],"enabled":false,"workflowSettings":{"oaActive":true,"preventCrossing":true,"widthMm":200},"title":"三层台阶"}</script><style>
+<section id="fabricationPanel" class="guide card" aria-label="建筑结构检查与制作步骤"></section></main><script src="geometry.js?v=foliobloom-11"></script><script src="fold-geometry.js?v=foliobloom-11"></script><script src="paper-topology.js?v=foliobloom-11"></script><script src="paper-visibility.js?v=foliobloom-11"></script><script src="paper-mechanisms.js?v=foliobloom-11"></script><script src="paper-surface.js?v=foliobloom-11"></script><script src="paper-oa.js?v=step-preview-1"></script><script src="paper-collision.js?v=foliobloom-11"></script><script src="paper-steps.js?v=foliobloom-11"></script><script src="app.js?v=eraser-1"></script><script src="paper-workflow.js?v=paper-interaction-1"></script><script id="trialPattern" type="application/json">{"format":"paper-workbench","version":5,"lines":[{"kind":"valley","a":[200,0],"b":[200,400]},{"kind":"cut","a":[100,80],"b":[260,80]},{"kind":"cut","a":[100,320],"b":[260,320]},{"kind":"valley","a":[100,80],"b":[100,320]},{"kind":"mountain","a":[120,80],"b":[120,320]},{"kind":"valley","a":[140,80],"b":[140,320]},{"kind":"mountain","a":[160,80],"b":[160,320]},{"kind":"valley","a":[180,80],"b":[180,320]},{"kind":"mountain","a":[200,80],"b":[200,320]},{"kind":"valley","a":[260,80],"b":[260,320]}],"angle":0,"localAngle":0,"secondAngle":0,"innerAngles":{},"removedAreas":[],"enabled":false,"workflowSettings":{"oaActive":true,"preventCrossing":true,"widthMm":200},"title":"三层台阶"}</script><style>
   #paper:is([data-tool="cut"], [data-tool="valley"], [data-tool="mountain"])
     > circle[stroke="#537a5b"]:not([data-draw-cue]) {
     display: none;
@@ -51,152 +61,30 @@
 <script>
 (() => {
   const editor = window.FolioBloom.editor;
-  const paper = document.querySelector('#paper');
-  const cue = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-  for (const [name, value] of Object.entries({
-    'data-draw-cue': '', r: 5, fill: 'none', stroke: '#537a5b',
-    'stroke-width': 1.2, 'pointer-events': 'none', 'aria-hidden': 'true'
-  })) cue.setAttribute(name, value);
-
-  const drawing = () => ['cut', 'valley', 'mountain'].includes(paper.dataset.tool);
-  let lastPointEvent;
-  let snappedPoint;
-  function clearCue() {
-    snappedPoint = null;
-    cue.remove();
-  }
-  function showCue() {
-    const position = drawing() && snappedPoint && editor.screenFor(snappedPoint);
-    if (!position) {
-      cue.remove();
-      return;
-    }
-    cue.setAttribute('cx', position[0]);
-    cue.setAttribute('cy', position[1]);
-    paper.append(cue);
-  }
-
   const attach = editor.attach;
+  const flatPaperPoint = ([x, y, ...rest], title) =>
+    /^(01 号错列台阶|02 号对称台阶)$/.test(title) ? [y, 400 - x, ...rest] : [x, y, ...rest];
+  window.FolioBloom.flatPaperPoint = flatPaperPoint;
   editor.attach = function (skin) {
     editor.attach = attach;
     attach.call(this, {
       ...skin,
-      point(event, raw) {
-        const point = skin.point(event, raw);
-        if (drawing()) {
-          snappedPoint = point;
-          lastPointEvent = event;
-        }
-        return point;
-      },
-      decorate(...args) {
-        skin.decorate(...args);
-        showCue();
+      projection(base, scene) {
+        const title = window.FolioBloom.state().title;
+        // Keep the paper orientation while switching between flat and folded views.
+        return skin.projection(point => flatPaperPoint(base(point), title), scene);
       }
     });
   };
-
-  function refreshCue(event) {
-    if (lastPointEvent === event) showCue();
-    else clearCue();
-  }
-  paper.addEventListener('pointermove', refreshCue);
-  paper.addEventListener('pointerleave', clearCue);
-  paper.addEventListener('pointercancel', clearCue);
-  document.addEventListener('foliobloom:render', () => {
-    if (!drawing()) clearCue();
-  });
 })();
 </script>
 
 <style>
-  #modelWrap > :is(#model, #modelFallback) {
-    filter: url(#paperPreviewOutline);
-  }
+  #modelWrap { position:relative; }
+  #modelWrap > :is(#model, #modelFallback) { filter:url(#modelSilhouette); }
+  #modelPaperEdges { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
 </style>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="paperPreviewOutline" color-interpolation-filters="sRGB">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="expanded" />
-      <feFlood flood-color="#8d867b" result="warmGray" />
-      <feComposite in="warmGray" in2="expanded" operator="in" result="outline" />
-      <feMerge>
-        <feMergeNode in="outline" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-  </defs>
-</svg>
-<style>
-  #modelWrap { position: relative; }
-  #modelPaperEdges {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-  }
-</style>
-<script>
-(() => {
-  const app = window.FolioBloom;
-  const visibility = window.PaperVisibility;
-  const surface = window.PaperSurface;
-  const model = document.querySelector('#model');
-  const svgNS = 'http://www.w3.org/2000/svg';
-  const outline = document.createElementNS(svgNS, 'svg');
-  outline.id = 'modelPaperEdges';
-  outline.setAttribute('viewBox', '0 0 400 400');
-  outline.setAttribute('aria-hidden', 'true');
-  const path = document.createElementNS(svgNS, 'path');
-  path.setAttribute('fill', 'none');
-  path.setAttribute('stroke', '#8d867b');
-  path.setAttribute('stroke-width', '1');
-  path.setAttribute('stroke-linecap', 'round');
-  path.setAttribute('vector-effect', 'non-scaling-stroke');
-  outline.append(path);
-  model.parentElement.append(outline);
-
-  const corners = [[0, 0], [400, 0], [400, 400], [0, 400]];
-  const borders = corners.map((a, index) => ({ a, b: corners[(index + 1) % corners.length] }));
-  const probes = [[0, 0, 0], [400, 400, 0]];
-  const toViewBox = ([x, y]) => [200 + 200 * x, 200 - 200 * y];
-  function isModelProjection(project) {
-    // The compatibility preview already projects to SVG coordinates.
-    return probes.every(point => {
-      const [x, y] = project(point);
-      const [svgX, svgY] = model.hidden ? [x, y] : toViewBox([x, y]);
-      const [expectedX, expectedY] = app.rightProjection(point);
-      return Math.abs(svgX - expectedX) < 1e-6 && Math.abs(svgY - expectedY) < 1e-6;
-    });
-  }
-
-  const visible = visibility.visible;
-  visibility.visible = function (scene, project) {
-    const items = visible.call(this, scene, project);
-    if (!isModelProjection(project)) return items;
-    const segments = [];
-    // Clip each actual paper edge to the same visible regions used by the model.
-    for (const item of items) {
-      if (!item.visible.length) continue;
-      for (const border of borders) {
-        const trace = surface.trace(item.face, border);
-        if (!trace) continue;
-        const [a, b] = trace.map(point => project(point).slice(0, 2));
-        for (const polygon of item.visible) {
-          const part = surface.segment(a, b, polygon);
-          if (!part) continue;
-          const [start, end] = model.hidden ? part : part.map(toViewBox);
-          segments.push('M' + start.join(',') + 'L' + end.join(','));
-        }
-      }
-    }
-    path.setAttribute('d', segments.join(' '));
-    return items;
-  };
-})();
-</script>
-<script src="paper-skin.js?v=paper-skin-2"></script>
+<script src="paper-skin.js?v=eraser-1"></script>
 <style id="slit-angle-style">
   .paper-angle .tape-slider {
     --slot-top:19px;
@@ -636,6 +524,249 @@
   slider.querySelector('.tape-fill').remove();
   slider.querySelector('.tape-tab').remove();
 })();
-</script></body></html>
+</script><script id="validatedPattern01" type="application/json">[{"kind":"valley","a":[200.0,0],"b":[200.0,127.035614]},{"kind":"valley","a":[200.0,273.863594],"b":[200.0,400]},{"kind":"cut","a":[176.85714999107597,273.863594],"b":[361.9999500624682,273.863594]},{"kind":"cut","a":[153.71429998215194,257.549348],"b":[315.71425004462014,257.549348]},{"kind":"cut","a":[130.5714499732279,241.23515600000002],"b":[269.4285500267721,241.23515600000002]},{"kind":"cut","a":[107.4285999643039,224.920919],"b":[223.14285000892403,224.920919]},{"kind":"cut","a":[315.71425004462014,224.920919],"b":[361.9999500624682,224.920919]},{"kind":"cut","a":[84.28574995537987,208.606727],"b":[176.85714999107597,208.606727]},{"kind":"cut","a":[269.4285500267721,208.606727],"b":[338.8571000535442,208.606727]},{"kind":"cut","a":[61.14289994645583,192.292481],"b":[130.5714499732279,192.292481]},{"kind":"cut","a":[223.14285000892403,192.292481],"b":[315.71425004462014,192.292481]},{"kind":"cut","a":[38.00004993753183,175.97828900000002],"b":[84.28574995537987,175.97828900000002]},{"kind":"cut","a":[176.85714999107597,175.97828900000002],"b":[292.5714000356961,175.97828900000002]},{"kind":"cut","a":[130.5714499732279,159.664043],"b":[269.4285500267721,159.664043]},{"kind":"cut","a":[84.28574995537987,143.349806],"b":[246.28570001784806,143.349806]},{"kind":"cut","a":[38.00004993753183,127.035614],"b":[223.14285000892403,127.035614]},{"kind":"mountain","a":[61.14289994645583,175.97828900000002],"b":[61.14289994645583,127.035614]},{"kind":"mountain","a":[107.4285999643039,192.292481],"b":[107.4285999643039,143.349806]},{"kind":"mountain","a":[153.71429998215194,208.606727],"b":[153.71429998215194,159.664043]},{"kind":"mountain","a":[200.0,224.920919],"b":[200.0,175.97828900000002]},{"kind":"mountain","a":[246.28570001784806,241.23515600000002],"b":[246.28570001784806,192.292481]},{"kind":"mountain","a":[292.5714000356961,257.549348],"b":[292.5714000356961,208.606727]},{"kind":"mountain","a":[338.8571000535442,273.863594],"b":[338.8571000535442,224.920919]},{"kind":"valley","a":[38.00004993753183,175.97828900000002],"b":[38.00004993753183,127.035614]},{"kind":"valley","a":[61.14289994645583,192.292481],"b":[61.14289994645583,175.97828900000002]},{"kind":"valley","a":[84.28574995537987,208.606727],"b":[84.28574995537987,192.292481]},{"kind":"valley","a":[84.28574995537987,175.97828900000002],"b":[84.28574995537987,143.349806]},{"kind":"valley","a":[107.4285999643039,224.920919],"b":[107.4285999643039,208.606727]},{"kind":"valley","a":[130.5714499732279,241.23515600000002],"b":[130.5714499732279,224.920919]},{"kind":"valley","a":[130.5714499732279,192.292481],"b":[130.5714499732279,159.664043]},{"kind":"valley","a":[153.71429998215194,257.549348],"b":[153.71429998215194,241.23515600000002]},{"kind":"valley","a":[176.85714999107597,273.863594],"b":[176.85714999107597,257.549348]},{"kind":"valley","a":[176.85714999107597,208.606727],"b":[176.85714999107597,175.97828900000002]},{"kind":"valley","a":[223.14285000892403,224.920919],"b":[223.14285000892403,192.292481]},{"kind":"valley","a":[223.14285000892403,143.349806],"b":[223.14285000892403,127.035614]},{"kind":"valley","a":[246.28570001784806,159.664043],"b":[246.28570001784806,143.349806]},{"kind":"valley","a":[269.4285500267721,241.23515600000002],"b":[269.4285500267721,208.606727]},{"kind":"valley","a":[269.4285500267721,175.97828900000002],"b":[269.4285500267721,159.664043]},{"kind":"valley","a":[292.5714000356961,192.292481],"b":[292.5714000356961,175.97828900000002]},{"kind":"valley","a":[315.71425004462014,257.549348],"b":[315.71425004462014,224.920919]},{"kind":"valley","a":[315.71425004462014,208.606727],"b":[315.71425004462014,192.292481]},{"kind":"valley","a":[338.8571000535442,224.920919],"b":[338.8571000535442,208.606727]},{"kind":"valley","a":[361.9999500624682,273.863594],"b":[361.9999500624682,224.920919]}]</script>
+<script id="validatedPattern02" type="application/json">[{"kind":"valley","a":[200.0,0],"b":[200.0,400]},{"kind":"cut","a":[167.60001808396316,327.49157],"b":[232.39998191603684,327.49157]},{"kind":"cut","a":[102.80005425188948,310.36093400000004],"b":[167.60001808396316,310.36093400000004]},{"kind":"cut","a":[232.39998191603684,310.36093400000004],"b":[297.19994574811057,310.36093400000004]},{"kind":"cut","a":[102.80005425188948,279.888122],"b":[167.60001808396316,279.888122]},{"kind":"cut","a":[232.39998191603684,279.888122],"b":[297.19994574811057,279.888122]},{"kind":"cut","a":[70.40007233585263,262.75748600000003],"b":[102.80005425188948,262.75748600000003]},{"kind":"cut","a":[167.60001808396316,262.75748600000003],"b":[232.39998191603684,262.75748600000003]},{"kind":"cut","a":[297.19994574811057,262.75748600000003],"b":[329.5999276641474,262.75748600000003]},{"kind":"cut","a":[38.00009041981579,232.251716],"b":[102.80005425188948,232.251716]},{"kind":"cut","a":[167.60001808396316,232.251716],"b":[232.39998191603684,232.251716]},{"kind":"cut","a":[297.19994574811057,232.251716],"b":[361.99990958018424,232.251716]},{"kind":"cut","a":[102.80005425188948,215.154047],"b":[167.60001808396316,215.154047]},{"kind":"cut","a":[232.39998191603684,215.154047],"b":[297.19994574811057,215.154047]},{"kind":"cut","a":[102.80005425188948,184.516499],"b":[167.60001808396316,184.516499]},{"kind":"cut","a":[232.39998191603684,184.516499],"b":[297.19994574811057,184.516499]},{"kind":"cut","a":[38.00009041981579,167.385863],"b":[102.80005425188948,167.385863]},{"kind":"cut","a":[167.60001808396316,167.385863],"b":[232.39998191603684,167.385863]},{"kind":"cut","a":[297.19994574811057,167.385863],"b":[361.99990958018424,167.385863]},{"kind":"cut","a":[70.40007233585263,136.91306],"b":[102.80005425188948,136.91306]},{"kind":"cut","a":[167.60001808396316,136.91306],"b":[232.39998191603684,136.91306]},{"kind":"cut","a":[297.19994574811057,136.91306],"b":[329.5999276641474,136.91306]},{"kind":"cut","a":[102.80005425188948,119.78242399999999],"b":[167.60001808396316,119.78242399999999]},{"kind":"cut","a":[232.39998191603684,119.78242399999999],"b":[297.19994574811057,119.78242399999999]},{"kind":"cut","a":[102.80005425188948,89.14492999999999],"b":[167.60001808396316,89.14492999999999]},{"kind":"cut","a":[232.39998191603684,89.14492999999999],"b":[297.19994574811057,89.14492999999999]},{"kind":"cut","a":[167.60001808396316,72.01424899999999],"b":[232.39998191603684,72.01424899999999]},{"kind":"cut","a":[102.80005425188948,279.888122],"b":[102.80005425188948,262.75748600000003]},{"kind":"cut","a":[102.80005425188948,136.91306],"b":[102.80005425188948,119.78242399999999]},{"kind":"cut","a":[297.19994574811057,279.888122],"b":[297.19994574811057,262.75748600000003]},{"kind":"cut","a":[297.19994574811057,136.91306],"b":[297.19994574811057,119.78242399999999]},{"kind":"cut","a":[167.60001808396316,327.49157],"b":[167.60001808396316,310.36093400000004]},{"kind":"cut","a":[167.60001808396316,89.14492999999999],"b":[167.60001808396316,72.01424899999999]},{"kind":"cut","a":[232.39998191603684,327.49157],"b":[232.39998191603684,310.36093400000004]},{"kind":"cut","a":[232.39998191603684,89.14492999999999],"b":[232.39998191603684,72.01424899999999]},{"kind":"mountain","a":[70.40007233585263,232.251716],"b":[70.40007233585263,167.385863]},{"kind":"mountain","a":[135.2000361679263,279.888122],"b":[135.2000361679263,215.154047]},{"kind":"mountain","a":[135.2000361679263,184.516499],"b":[135.2000361679263,119.78242399999999]},{"kind":"mountain","a":[200.0,327.49157],"b":[200.0,262.75748600000003]},{"kind":"mountain","a":[200.0,232.251716],"b":[200.0,167.385863]},{"kind":"mountain","a":[200.0,136.91306],"b":[200.0,72.01424899999999]},{"kind":"mountain","a":[264.7999638320737,279.888122],"b":[264.7999638320737,215.154047]},{"kind":"mountain","a":[264.7999638320737,184.516499],"b":[264.7999638320737,119.78242399999999]},{"kind":"mountain","a":[329.5999276641474,232.251716],"b":[329.5999276641474,167.385863]},{"kind":"valley","a":[38.00009041981579,232.251716],"b":[38.00009041981579,167.385863]},{"kind":"valley","a":[70.40007233585263,262.75748600000003],"b":[70.40007233585263,232.251716]},{"kind":"valley","a":[70.40007233585263,167.385863],"b":[70.40007233585263,136.91306]},{"kind":"valley","a":[102.80005425188948,310.36093400000004],"b":[102.80005425188948,279.888122]},{"kind":"valley","a":[102.80005425188948,232.251716],"b":[102.80005425188948,215.154047]},{"kind":"valley","a":[102.80005425188948,184.516499],"b":[102.80005425188948,167.385863]},{"kind":"valley","a":[102.80005425188948,119.78242399999999],"b":[102.80005425188948,89.14492999999999]},{"kind":"valley","a":[135.2000361679263,215.154047],"b":[135.2000361679263,184.516499]},{"kind":"valley","a":[167.60001808396316,279.888122],"b":[167.60001808396316,262.75748600000003]},{"kind":"valley","a":[167.60001808396316,232.251716],"b":[167.60001808396316,215.154047]},{"kind":"valley","a":[167.60001808396316,184.516499],"b":[167.60001808396316,167.385863]},{"kind":"valley","a":[167.60001808396316,136.91306],"b":[167.60001808396316,119.78242399999999]},{"kind":"valley","a":[200.0,262.75748600000003],"b":[200.0,232.251716]},{"kind":"valley","a":[200.0,167.385863],"b":[200.0,136.91306]},{"kind":"valley","a":[232.39998191603684,279.888122],"b":[232.39998191603684,262.75748600000003]},{"kind":"valley","a":[232.39998191603684,232.251716],"b":[232.39998191603684,215.154047]},{"kind":"valley","a":[232.39998191603684,184.516499],"b":[232.39998191603684,167.385863]},{"kind":"valley","a":[232.39998191603684,136.91306],"b":[232.39998191603684,119.78242399999999]},{"kind":"valley","a":[264.7999638320737,215.154047],"b":[264.7999638320737,184.516499]},{"kind":"valley","a":[297.19994574811057,310.36093400000004],"b":[297.19994574811057,279.888122]},{"kind":"valley","a":[297.19994574811057,232.251716],"b":[297.19994574811057,215.154047]},{"kind":"valley","a":[297.19994574811057,184.516499],"b":[297.19994574811057,167.385863]},{"kind":"valley","a":[297.19994574811057,119.78242399999999],"b":[297.19994574811057,89.14492999999999]},{"kind":"valley","a":[329.5999276641474,262.75748600000003],"b":[329.5999276641474,232.251716]},{"kind":"valley","a":[329.5999276641474,167.385863],"b":[329.5999276641474,136.91306]},{"kind":"valley","a":[361.99990958018424,232.251716],"b":[361.99990958018424,167.385863]}]</script>
+<script>
+(() => {
+  const baseButton = document.querySelector('#loadValidation');
+  baseButton.textContent = '载入示例 · 三层台阶';
+  let previous = baseButton;
+  for (const [number, name] of [['01', '错列台阶'], ['02', '对称台阶']]) {
+    const button = baseButton.cloneNode(false);
+    button.id = 'loadPattern' + number;
+    const title = number + ' 号' + name;
+    button.textContent = '载入示例 · ' + title;
+    previous.after(button);
+    previous = button;
+    button.onclick = () => {
+      const pattern = JSON.parse(document.querySelector('#trialPattern').textContent);
+      pattern.title = title;
+      pattern.workflowSettings.oaActive = false;
+      pattern.lines = JSON.parse(document.querySelector('#validatedPattern' + number).textContent);
+      FolioBloom.editor.load(pattern);
+      button.closest('dialog').close();
+      document.querySelector('button[data-stage="draw"]').click();
+      document.querySelector('#toolStatus').textContent = '已载入 ' + title;
+    };
+  }
+})();
+</script>
+<style>
+  .file-help { position:relative; flex:none; }
+  .paper-studio .file-help .studio-help-button {
+    position:absolute; top:calc(100% + 3px); right:1px; width:31px; min-height:29px; padding:2px;
+    font:700 20px/1.2 Georgia,serif; color:#355741;
+  }
+  .paper-studio .file-help .studio-example-button {
+    position:absolute; top:calc(100% + 3px); right:38px; min-width:58px; min-height:29px; padding:2px 8px;
+  }
+  #studioExamples { width:min(430px,calc(100vw - 30px)); }
+  #studioExamples .example-options { display:grid; gap:8px; margin:12px 0; }
+  #studioExamples .example-options button { text-align:left; }
+  .paper-studio #paper[data-rotatable="true"][data-tool="locked"] { cursor:grab; }
+  .paper-studio #paper[data-orbiting="true"] { cursor:grabbing; }
+  #a4Export { width:min(440px,calc(100vw - 30px)); }
+  #a4Export label { display:grid; gap:5px; margin:12px 0; }
+  #a4Export label[hidden] { display:none; }
+  #a4Export input, #a4Export select { min-width:0; padding:8px; border:1px solid #c8b598; border-radius:4px; background:#fff9ee; color:inherit; font:inherit; }
+  #a4ExportNote { color:#505a4b; font-size:14px; line-height:1.55; }
+  @media(max-width:640px) {
+    .studio-header .stages { flex-wrap:wrap; }
+    .studio-header:has(.file-help) { margin-bottom:36px; }
+  }
+  #studioHelp { width:min(680px,calc(100vw - 30px)); }
+  #studioHelp .help-heading {
+    padding:0 0 10px; gap:12px; border-bottom:1px solid #cfbc9d;
+  }
+  #studioHelpTitle { margin:0; color:#355741; }
+  #studioHelp .help-guide { padding:10px 0 14px; border-bottom:1px solid #cfbc9d; }
+  #studioHelp .help-guide p { line-height:1.65; margin:5px 0 10px; }
+  #studioHelp .help-actions { display:flex; gap:8px; flex-wrap:wrap; }
+  #studioHelp details { padding:10px 0; border-bottom:1px solid #ddd0ba; }
+  #studioHelp summary { cursor:pointer; font-weight:700; }
+  #studioHelp dl { display:grid; grid-template-columns:minmax(100px,auto) 1fr; gap:8px 15px; margin:10px 0 2px; font-size:14px; line-height:1.55; }
+  #studioHelp dt { font-weight:600; }
+  #studioHelp dd { margin:0; }
+  #studioHelp kbd { font:inherit; }
+  #advancedFoldHelp h3 { margin:14px 0 5px; color:#355741; font-size:14px; }
+  #advancedFoldHelp dl { grid-template-columns:fit-content(38%) minmax(0,1fr); }
+  @media(max-width:480px) {
+    #advancedFoldHelp dl { grid-template-columns:1fr; gap:4px; }
+    #advancedFoldHelp dd { margin-bottom:7px; }
+  }
+  .studio-help-target { outline:2px solid #4b7657; outline-offset:4px; }
+</style>
+<dialog id="studioHelp" class="paper-dialog" aria-labelledby="studioHelpTitle">
+  <div class="dialog-head help-heading">
+    <h2 id="studioHelpTitle">工作台帮助</h2>
+    <button type="button" id="closeStudioHelp" autofocus>关闭</button>
+  </div>
+  <section class="help-guide">
+    <div id="helpIntro">
+      <p>在二维纸样上画裁切线与折痕，试折时在右侧查看同一张纸如何成形。</p>
+      <button type="button" id="startStudioGuide">开始新手引导</button>
+    </div>
+    <div id="helpTour" hidden>
+      <strong id="helpStepTitle"></strong>
+      <p id="helpStepText" aria-live="polite"></p>
+      <div class="help-actions">
+        <button type="button" id="helpLocate">在工作台查看</button>
+        <button type="button" id="helpNext">下一步</button>
+        <button type="button" id="helpEnd">结束引导</button>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary>操作流程和按钮</summary>
+    <dl>
+      <dt>绘制</dt><dd>返回可编辑的展开纸样。先选工具，再点击起点和终点。</dd>
+      <dt>试折</dt><dd>在右侧查看模型。拖动展开角，或点 0° 闭合、90° 直角、180° 平铺。</dd>
+      <dt>制作</dt><dd>按步骤看裁切与折叠。建筑结构需要先通过连接和开合检查。</dd>
+      <dt>选择 / 移动</dt><dd>选择线条查看属性。移动用于平移二维视图。</dd>
+      <dt>橡皮擦</dt><dd>在绘制时单击线段即可擦掉整条线。按住拖过多条线，松开时一起擦除，可一次撤销。</dd>
+      <dt>适应纸面 / 恢复视角</dt><dd>分别恢复左右视图的位置与缩放。</dd>
+      <dt>示例</dt><dd>载入三层台阶、01 号或 02 号纸样。载入会替换当前纸样，可撤销。</dd>
+      <dt>纸样与文件</dt><dd>保存和载入自己的 JSON 工程，或下载当前纸样 SVG。</dd>
+      <dt>提示台 / 检查结构</dt><dd>查看连接、碰撞等提示。点击线号定位；「检查结构」会重新检查当前纸样。</dd>
+    </dl>
+  </details>
+  <details id="advancedFoldHelp">
+    <summary>自由切折与更多设置</summary>
+    <h3>视图与模式</h3>
+    <dl>
+      <dt>左侧跟随实际折叠</dt><dd>勾选后，左侧按当前角度显示折起的纸面。试折或使用选择工具时，单击线段查看属性，拖动旋转。使用绘图工具时，可右键拖动旋转。点击「适应纸面」恢复默认视角。</dd>
+      <dt>启用建筑联动</dt><dd>连接和开合检查通过后，各块面板沿保留的折边一起运动。用画布下方的「纸张展开角」调节并查看当前角度。90° 对应直角成形。</dd>
+      <dt>返回自由切折</dt><dd>切回整纸对折、穿层裁切和局部翻片工具。</dd>
+      <dt>展开制图</dt><dd>把建筑纸样打开到 180° 平铺，恢复线条编辑。</dd>
+      <dt>闭合收纳 0° / 直角成型 90°</dt><dd>将建筑模型直接切换到合拢或直角状态，对应主滑块旁的角度按钮。</dd>
+    </dl>
+    <h3>自由切折工具</h3>
+    <dl>
+      <dt>平铺到 0° / 对折到 180°</dt><dd>这里用的是合拢角度。0° 表示平铺，180° 表示完全对折。主滑块显示展开角，两者相加是 180°。</dd>
+      <dt>切穿重叠纸层</dt><dd>完全对折并开启左侧跟随后，勾选此项可让一刀记录到重叠的纸层。展开后可以看到各层对应的切口。</dd>
+      <dt>翻起所画纸片 / 放平局部纸片</dt><dd>让已识别的纸片沿保留的折边翻起，或放回纸面。「局部纸片」滑块可调节翻起角度。</dd>
+      <dt>按我画的折痕反折</dt><dd>按已识别的局部折痕联动折叠。纸样符合建筑结构时，可用「按实际折边联动」进入建筑模式。</dd>
+      <dt>第二次对折</dt><dd>纸样有两条互相垂直、贯穿纸面的折轴时，先完成第一次对折，再沿第二条折轴折叠。</dd>
+      <dt>纸片内部山折 / 谷折</dt><dd>跨过整纸折轴的纸片可单独调节内部折痕。「跟随整纸」会让这块纸片恢复随整纸同步折叠。</dd>
+    </dl>
+    <h3>结构检查</h3>
+    <dl>
+      <dt>检查结果</dt><dd>显示相连的面板和折边数量。开合检查检出纸面贯穿时，可到提示台查看具体提醒。</dd>
+    </dl>
+  </details>
+  <details>
+    <summary>线条和吸附</summary>
+    <dl>
+      <dt style="color:#a6302b">红色实线 · 裁切</dt><dd>沿这条线切开纸张。</dd>
+      <dt style="color:#246647">绿色点划线 · 谷折</dt><dd>从纸样正面看，折痕向内凹。</dd>
+      <dt style="color:#315c91">蓝色虚线 · 山折</dt><dd>从纸样正面看，折痕向外凸。</dd>
+      <dt>绿色定位圈</dt><dd>显示当前落点。靠近端点、交点或网格时会吸附。</dd>
+    </dl>
+  </details>
+  <details>
+    <summary>快捷键和鼠标</summary>
+    <dl>
+      <dt><kbd>Ctrl + Z</kbd></dt><dd>撤销</dd>
+      <dt><kbd>Ctrl + Shift + Z</kbd> / <kbd>Ctrl + Y</kbd></dt><dd>重做</dd>
+      <dt><kbd>Esc</kbd></dt><dd>取消当前画线起点或选中状态</dd>
+      <dt><kbd>Delete</kbd> / <kbd>Backspace</kbd></dt><dd>删除所选线条</dd>
+      <dt><kbd>Alt</kbd></dt><dd>按住暂时关闭吸附</dd>
+      <dt>二维视图</dt><dd>滚轮缩放。中键拖动，或按住空格拖动可平移。</dd>
+      <dt>三维视图</dt><dd>拖动旋转，滚轮缩放，Shift 加中键拖动可平移。</dd>
+    </dl>
+  </details>
+  <details>
+    <summary>为什么模型像穿模？</summary>
+    <dl>
+      <dt>接近 0°</dt><dd>纸层从某些视角会叠在一起。可以旋转模型，再看提示台的相交检查。</dd>
+      <dt>共面贴合</dt><dd>现有模型按零厚度纸计算。完全闭合时，多层纸面可以贴在同一平面。</dd>
+    </dl>
+  </details>
+</dialog>
+<script>
+(() => {
+  const find = selector => document.querySelector(selector);
+  const help = find('#studioHelp');
+  for (const section of help.querySelectorAll(':scope > details')) section.setAttribute('name', 'workbenchHelp');
+  const trigger = document.createElement('button');
+  trigger.type = 'button';
+  trigger.className = 'studio-help-button';
+  trigger.textContent = '?';
+  trigger.title = '工作台帮助';
+  trigger.setAttribute('aria-label', '工作台帮助');
+  trigger.setAttribute('aria-haspopup', 'dialog');
+  trigger.setAttribute('aria-controls', 'studioHelp');
+  find('.file-help').append(trigger);
+
+  const steps = [
+    { title: '画出纸样', text: '用左边的裁切、谷折和山折工具，在二维纸样上点两次确定一条线。', target: '.rail-tools' },
+    { title: '看纸怎么折起来', text: '点「试折」，再拖动展开角。左边可以对照展开图，右边显示折叠模型。', target: '.paper-angle' },
+    { title: '找到需要检查的线', text: '打开提示台看结构检查结果，点击线号可以定位对应线条。', target: '.studio-console' },
+    { title: '试一张实物纸样', text: '点右上角「示例」载入一张纸样。载入会替换当前纸样，也可以先保存自己的 JSON。', target: '#openExamples' }
+  ];
+  let step = 0;
+  let highlighted;
+  let highlightTimer;
+  function clearHighlight() {
+    window.clearTimeout(highlightTimer);
+    highlighted?.classList.remove('studio-help-target');
+  }
+  function showStep() {
+    const item = steps[step];
+    find('#helpStepTitle').textContent = (step + 1) + ' / ' + steps.length + ' · ' + item.title;
+    find('#helpStepText').textContent = item.text;
+    find('#helpNext').textContent = step === steps.length - 1 ? '完成' : '下一步';
+  }
+  function stopGuide() {
+    find('#helpIntro').hidden = false;
+    find('#helpTour').hidden = true;
+  }
+  trigger.addEventListener('click', () => {
+    clearHighlight();
+    help.showModal();
+  });
+  find('#closeStudioHelp').onclick = () => help.close();
+  help.addEventListener('keydown', event => event.stopPropagation());
+  find('#startStudioGuide').onclick = () => {
+    step = 0;
+    find('#helpIntro').hidden = true;
+    find('#helpTour').hidden = false;
+    showStep();
+    find('#helpNext').focus();
+  };
+  find('#helpNext').onclick = () => {
+    if (step === steps.length - 1) {
+      stopGuide();
+      find('#startStudioGuide').focus();
+      return;
+    }
+    step += 1;
+    showStep();
+  };
+  find('#helpEnd').onclick = () => {
+    stopGuide();
+    help.close();
+  };
+  find('#helpLocate').onclick = () => {
+    const target = find(steps[step].target);
+    help.close();
+    if (!target) return;
+    clearHighlight();
+    highlighted = target;
+    target.classList.add('studio-help-target');
+    target.scrollIntoView({ block: 'nearest' });
+    highlightTimer = window.setTimeout(clearHighlight, 2600);
+  };
+
+  const sync = find('#syncPaper');
+  function showFlatPaper() {
+    if (!sync.checked) return;
+    sync.checked = false;
+    sync.dispatchEvent(new Event('change', { bubbles: true }));
+  }
+  find('.stages [data-stage="fold"]').addEventListener('click', showFlatPaper);
+  if (document.body.dataset.stage === 'fold') showFlatPaper();
+})();
+</script><script src="paper-pdf-example.js?v=1"></script><script src="paper-pdf.js?v=3"></script></body></html>
 
 

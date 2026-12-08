@@ -2,8 +2,9 @@
 'use strict';
 const G=PaperGeometry,F=FoldGeometry,SF=PaperSurface,T=PaperTopology,RV=PaperVisibility,NS='http://www.w3.org/2000/svg';
 const $=s=>document.querySelector(s),paper=$('#paper'),canvas=$('#model');
-const modelColors={cut:'#a46f65',valley:'#7f9282',mountain:'#7d8b9f'};
+const modelColors={cut:'#9e554d',valley:'#4d6c57',mountain:'#49678e'};
 const colors={cut:'#d34e43',valley:'#23845b',mountain:'#3167c8'};
+const selectionColors={cut:'#a63f36',valley:'#216b4a',mountain:'#28549a'};
 const templates={
  blank:{title:'空白创作',paths:[]},
  building:{title:'建筑立体书',paths:[[[100,320],[100,200],[140,200],[140,160],[180,160],[180,200],[220,200],[220,160],[260,160],[260,200],[300,200],[300,320]]]},
@@ -26,6 +27,14 @@ function pushHistory(before){history.push(before);if(history.length>80)history.s
 function finishRange(){if(!rangeEdit)return;const before=rangeEdit.before;rangeEdit=null;if(JSON.stringify(before)!==JSON.stringify(snapshot()))pushHistory(before)}
 function beginRange(id){settleMotion();if(rangeEdit?.id!==id){finishRange();rangeEdit={id,before:snapshot()}}}
 function save(){settleMotion();finishRange();pushHistory(snapshot())}
+function setPaperWidth(widthMm){
+ if(!Number.isFinite(widthMm)||widthMm<50||widthMm>280)return false;
+ if(widthMm===workflowSettings.widthMm)return true;
+ save();
+ workflowSettings={...workflowSettings,widthMm};
+ render();
+ return true;
+}
 function persist(){try{drafts.set(active,snapshot());localStorage.setItem('paper-studio-manual-v3',JSON.stringify({active,drafts:[...drafts]}));storageError=false}catch{storageError=true}$('#saveStatus').textContent=storageError?'自动保存失败，请点“保存 JSON”备份当前纸样。':'草稿已保存在此浏览器，可用 JSON 文件备份。';$('#saveStatus').style.color=storageError?'#a6382b':''}
 function prepare(){workflow?.invalidate();lines=T.migrate(lines,F);const ids=new Set();for(const l of lines){if(!/^L[0-9]+$/.test(l.id||'')||ids.has(l.id)){do{l.id='L'+String(++lineSerial).padStart(3,'0')}while(ids.has(l.id))}lineSerial=Math.max(lineSerial,Number(l.id.slice(1)));ids.add(l.id)}prepared=SF.prepare(lines,removed,removedAreas);removedAreas=clone(prepared.removedAreas);removed=[];const activeKeys=new Set(prepared.local.panels.filter(p=>p.crossesGlobal).map(SF.panelKey));innerAngles=Object.fromEntries(Object.entries(innerAngles).filter(([key])=>activeKeys.has(key)));projection=SF.projector(prepared);if(!SF.readyCount(prepared.fold))enabled=false;revision++;angle=Math.max(0,Math.min(limits(),angle));secondAngle=prepared.axes.length===2&&angle>=179.5?Math.max(0,Math.min(180,secondAngle)):0;localAngle=Math.max(0,Math.min(90,localAngle));if(secondAngle>0){localAngle=0;enabled=false}}
 function validateState(data){
@@ -54,29 +63,66 @@ function modelPaperColor(face){
  return '#'+[250,237,212].map(channel=>Math.round(channel*light).toString(16).padStart(2,'0')).join('');
 }
 function path(points){return points.map(p=>p[0].toFixed(3)+','+p[1].toFixed(3)).join(' ')}
-function svgScene(svg,scene,project,grid=false,source=prepared,highlight=[]){
- const defs=element('defs'),nodes=[defs],ordered=RV.visible(scene,project);
+const paperBorders = [[0,0],[400,0],[400,400],[0,400]].map((a,i,corners)=>({a,b:corners[(i+1)%corners.length]}));
+const paperLineHits=[];
+function svgScene(svg,scene,project,grid=false,source=prepared,highlight=[],ordered=RV.visible(scene,project),showLines=true){
+ const defs=element('defs'),nodes=[defs];
  for(const item of ordered){
   if(!item.visible.length)continue;const {face,points}=item,clipID=svg.id+'-visible-'+item.order,mask=element('clipPath',{id:clipID,clipPathUnits:'userSpaceOnUse'});for(const poly of item.visible)mask.append(element('polygon',{points:path(poly)}));defs.append(mask);
   const group=element('g',{'data-face':face.id,'data-region':face.region,'clip-path':'url(#'+clipID+')'});
   group.append(element('polygon',{points:path(points),fill:skin&&!grid?modelPaperColor(face):faceColor(face),stroke:'none','data-surface':'true'}));
-  for(const border of [{a:[0,0],b:[400,0]},{a:[400,0],b:[400,400]},{a:[400,400],b:[0,400]},{a:[0,400],b:[0,0]}]){const edge=SF.trace(face,border);if(edge)group.append(element('polyline',{points:path(edge.map(project)),fill:'none',stroke:'#9eafa1','stroke-width':.8}))}
+  if(showLines)for(const border of paperBorders){const edge=SF.trace(face,border);if(edge)group.append(element('polyline',{points:path(edge.map(project)),fill:'none',stroke:'#9eafa1','stroke-width':.8}))}
   if(grid){const gridGroup=element('g',{stroke:'#c8d2c5','stroke-width':.45,opacity:.65,'pointer-events':'none'});for(let v=20;v<400;v+=20)for(const line of [{a:[v,0],b:[v,400]},{a:[0,v],b:[400,v]}]){const trace=SF.trace(face,line);if(trace)gridGroup.append(element('polyline',{points:path(trace.map(project)),fill:'none'}))}group.append(gridGroup)}
-  for(const line of source.lines){const trace=SF.trace(face,line);if(!trace)continue;group.append(element('polyline',{points:path(trace.map(project)),fill:'none',stroke:svg.id==='modelFallback'?modelColors[line.kind]:colors[line.kind],opacity:highlight.length&&!highlight.includes(line.label)?.25:1,'stroke-width':selected===line.source||highlight.includes(line.label)?4:2.1,'stroke-dasharray':line.kind==='valley'?'8 3 2 3':line.kind==='mountain'?'6 4':'none','data-line':line.source,'stroke-linecap':'round'}))}
+  let selection=null;
+  if(showLines)for(const line of source.lines){
+   const trace=SF.trace(face,line);if(!trace)continue;
+   const chosen=svg===paper&&selected===line.source;
+   const ends=trace.map(project),points=path(ends),stroke=chosen?selectionColors[line.kind]:svg.id==='modelFallback'?modelColors[line.kind]:colors[line.kind];
+   if(svg===paper)paperLineHits.push({index:line.source,ends,visible:item.visible});
+   const mark=element('polyline',{points,fill:'none',stroke,opacity:highlight.length&&!highlight.includes(line.label)?.25:1,
+    'stroke-width':chosen?2.8:highlight.includes(line.label)?4:2.1,
+    'stroke-dasharray':line.kind==='valley'?'8 3 2 3':line.kind==='mountain'?'6 4':'none',
+    'data-line':line.source,'stroke-linecap':'round'});
+   if(chosen){
+    mark.setAttribute('data-selected-line',selected);
+    selection=[element('polyline',{points,...selectionUnderlay(stroke)}),mark];
+   }else group.append(mark);
+  }
+  if(selection)group.append(...selection);
   if(grid&&start){if(hover){const trace=SF.trace(face,{a:start,b:hover});if(trace)group.append(element('polyline',{points:path(trace.map(project)),stroke:colors[kind],'stroke-width':2,'stroke-dasharray':'3 3',fill:'none','pointer-events':'none','data-preview':'true'}))}const p=SF.map(face,start);if(p){const q=project(p);group.append(element('circle',{cx:q[0],cy:q[1],r:4,fill:colors[kind],stroke:'#fff','stroke-width':1,'pointer-events':'none'}))}}
   nodes.push(group);
  }
  svg.replaceChildren(...nodes);
 }
 function renderPaper(){
- const a=$('#syncPaper').checked?angle:0;
- const view=workflow?.view(a);currentProjection=skin?.projection(view?.project||projection)||(view?.project||projection);
+ paperLineHits.length=0;
+ const following=$('#syncPaper').checked;
+ const a=following?angle:0;
+ const view=workflow?.view(a),base=view?.project||projection;
  currentScene=view?.scene||SF.scene(prepared,a,enabled,{secondAngle:a?secondAngle:0,localAngle:a===0&&!$('#syncPaper').checked?0:localAngle,innerAngles:!$('#syncPaper').checked?Object.fromEntries(Object.keys(innerAngles).map(k=>[k,0])):innerAngles});
+ currentProjection=skin?.projection(base,currentScene)||base;
  paper.dataset.innerAngles=JSON.stringify(innerAngles);paper.dataset.angle=String(currentScene.angle??a);paper.dataset.secondAngle=String($('#syncPaper').checked?secondAngle:0);paper.dataset.localAngle=String(localAngle);paper.dataset.revision=String(revision);paper.dataset.localFold=String(enabled);
- svgScene(paper,currentScene,currentProjection,true,view?.source||prepared,view?.highlight||[]);skin?.decorate(paper,currentScene,currentProjection);
+ const source=view?.source||prepared,highlight=view?.highlight||[];
+ if(following&&currentScene.oa&&a>0){
+  const facing=currentProjection([0,0,1])[2]-currentProjection([0,0,0])[2];
+  const projected=depthAtClosure(currentScene,currentProjection,a===180?workflow.view(179)?.scene:null,facing);
+  const visible=RV.visible(currentScene,projected);
+  svgScene(paper,currentScene,projected,true,source,highlight,visible,false);
+  const edges=element('g',{'pointer-events':'none','data-paper-edges':''});
+  renderModelEdges(edges,currentScene,visible,projected,source,highlight,
+   {border:['#849387',.85,'none'],cut:[colors.cut,1.65,'none'],
+    valley:[colors.valley,1.65,'8 3 2 3'],mountain:[colors.mountain,1.65,'6 4'],highlight:['#344f78',2,'none']},selected,paperLineHits);
+  paper.append(edges);
+ }else svgScene(paper,currentScene,currentProjection,true,source,highlight);
+ paper.style.setProperty('--selection-ink',selectionColors[lines[selected]?.kind]||'');
+ skin?.decorate(paper,currentScene,currentProjection);
  $('#paperHeading').textContent=$('#syncPaper').checked?'当前纸面 · '+Math.round(angle)+'°'+(secondAngle?' / '+Math.round(secondAngle)+'°':''):'展开纸样 · 编辑视图';
  if(view?.label)$('#paperHeading').textContent=view.label;
- $('#paperPose').textContent=$('#syncPaper').checked?'左侧与右侧同步折叠':'正在查看展开图；右侧保留实际角度';
+ $('#paperPose').textContent=following
+  ? paper.dataset.rotatable==='true'
+   ? (workflow?.locked()||mode==='select'?'拖动旋转':'右键拖动旋转')+' · 左侧跟随折叠'
+   : '左侧与右侧同步折叠'
+  : '正在查看展开图；右侧保留实际角度';
 }
 let gl=null,buffer,uniform;
 try{
@@ -103,23 +149,171 @@ function frameModel(scene){
  if(!Number.isFinite(min[0]))return;
  viewCenter=min.map((v,k)=>(v+max[k])/2);
  let extent=1;
- for(const face of scene.faces)for(const p of face.pts){const [x,y]=cameraPoint(p,viewCenter,homeYaw,homePitch);extent=Math.max(extent,Math.abs(x),Math.abs(y))}
- viewRadius=extent*1.10;
+ // Fit the full rotation envelope so orbiting cannot crop a model at its default zoom.
+ for(const face of scene.faces)for(const p of face.pts){
+  extent=Math.max(extent,Math.hypot(p[0]-viewCenter[0],p[1]-viewCenter[1],p[2]-viewCenter[2]));
+ }
+ viewRadius=extent*1.06;
 }
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)/255).concat(1)}
 function draw(points,color,type){gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(points.flatMap(p=>[p[0],p[1],0])),gl.STREAM_DRAW);gl.uniform4fv(uniform,color);gl.drawArrays(type,0,points.length)}
+function selectionUnderlay(stroke){
+ return {fill:'none',stroke,'stroke-width':5.5,'stroke-opacity':.22,
+  'stroke-linecap':'round','pointer-events':'none','data-selection-underlay':''};
+}
+function renderModelEdges(svg,scene,visible,project,source,highlight,styles={
+ border:['#6b6255',1.35,'none'],
+ cut:[modelColors.cut,1.35,'none'],
+ valley:[modelColors.valley,1.2,'5 2 1 2'],
+ mountain:[modelColors.mountain,1.2,'5 3'],
+ highlight:['#344f78',2,'none']
+},activeLine=-1,hitList){
+ const segments={border:[],cut:[],valley:[],mountain:[],highlight:[],selected:[]};
+ const edgeStyle=(line,index)=>index===activeLine?'selected':highlight.includes(line.label)?'highlight':line.kind;
+ const runs=new Map();
+ const cuts=scene.foldEdges?source.lines.filter(line=>line.kind==='cut'):null;
+ for(const item of visible){
+  if(!item.visible.length)continue;
+  function appendEdge(line,kind,original=line,index){
+   const trace=SF.trace(item.face,line);
+   if(!trace)return;
+   const [a,b]=trace.map(point=>project(point).slice(0,2));
+   const anchor=scene.foldEdges?[original.a,original.b].map(p=>project(scene.map(item.face.node,p)).slice(0,2)):null;
+   const delta=anchor&&anchor[1].map((v,i)=>v-anchor[0][i]);
+   const length=delta?Math.hypot(...delta):0;
+   const along=p=>((p[0]-anchor[0][0])*delta[0]+(p[1]-anchor[0][1])*delta[1])/length;
+   for(const polygon of item.visible){
+    const part=SF.segment(a,b,polygon);
+    if(!part)continue;
+    const [start,end]=part;
+    if(Math.hypot(end[0]-start[0],end[1]-start[1])<.01)continue;
+    if(hitList&&Number.isInteger(index))hitList.push({index,ends:part});
+    if(!anchor||length<.01){segments[kind].push('M'+path([start])+'L'+path([end]));continue}
+    // Adjacent cells can submit the same edge or split it at a triangulation seam.
+    const key=kind+' '+path(anchor);
+    if(!runs.has(key))runs.set(key,{kind,anchor,delta,length,parts:[]});
+    runs.get(key).parts.push(part.map(along).sort((x,y)=>x-y));
+   }
+  }
+  for(const border of paperBorders)appendEdge(border,'border');
+  for(const line of cuts||source.lines){
+   appendEdge(line,edgeStyle(line,line.source),line,line.source);
+  }
+  if(scene.foldEdges)for(const edge of scene.foldEdges[item.face.node]){
+   const original=source.lines[edge.source]||edge;
+   appendEdge(edge,edgeStyle({...original,kind:edge.kind},edge.source),edge.original,edge.source);
+  }
+ }
+ for(const {kind,anchor:[a],delta,length,parts} of runs.values()){
+  const point=t=>a.map((v,i)=>v+delta[i]*t/length);
+  const merged=[];
+  for(const [start,end] of parts.sort((a,b)=>a[0]-b[0])){
+   const last=merged.at(-1);
+   if(last&&start<=last[1]+.001)last[1]=Math.max(last[1],end);
+   else merged.push([start,end]);
+  }
+  for(const [start,end] of merged)segments[kind].push('M'+path([point(start)])+'L'+path([point(end)]));
+ }
+ const paths=[];
+ for(const [kind,[stroke,width,dash]] of Object.entries(styles)){
+  if(!segments[kind].length)continue;
+  paths.push(element('path',{d:segments[kind].join(' '),fill:'none',stroke,
+   'stroke-width':width,'stroke-dasharray':dash,'vector-effect':'non-scaling-stroke',
+   'stroke-linecap':'butt','data-model-edge':kind}));
+ }
+ if(segments.selected.length){
+  const kind=source.lines[activeLine].kind,stroke=selectionColors[kind],d=segments.selected.join(' ');
+  paths.push(element('path',{d,...selectionUnderlay(stroke),'vector-effect':'non-scaling-stroke'}));
+  paths.push(element('path',{d,fill:'none',stroke,'stroke-width':2.7,'stroke-dasharray':styles[kind][2],
+   'stroke-linecap':'round','vector-effect':'non-scaling-stroke','data-selected-line':activeLine}));
+ }
+ svg.replaceChildren(...paths);
+}
+function exportFormedDrawing(model){
+ if(!model.valid)return null;
+ const scene=PaperOA.scene(model,90);
+ const check=PaperCollision.inspect(scene);
+ if(!check.complete||check.collisions.length)return null;
+ const project=p=>{
+  const [u,v]=model.axis.toUV(p);
+  return [u*.86-v*.5,(u*.5+v*.86)*.62-p[2]*.78,(u*.5+v*.86)*.78+p[2]*.62];
+ };
+ const visible=RV.visible(scene,project),faces=new Map();
+ const edgeLayer=element('g');
+ renderModelEdges(edgeLayer,scene,visible,project,{lines},[]);
+ for(const item of visible){
+  if(!item.visible.length)continue;
+  const shade=item.face.id==='back-page'?'#e0e0e0':item.face.id==='oa-wall'?'#e8e8e8':'#f8f8f8';
+  if(!faces.has(shade))faces.set(shade,[]);
+  faces.get(shade).push(...item.visible);
+ }
+ const points=visible.flatMap(item=>item.polygon);
+ if(!points.length)return null;
+ const min=[0,1].map(i=>Math.min(...points.map(p=>p[i])));
+ const max=[0,1].map(i=>Math.max(...points.map(p=>p[i])));
+ const edges=[...edgeLayer.children].map(edge=>({kind:edge.dataset.modelEdge,path:edge.getAttribute('d')}));
+ return {faces,edges,bounds:[...min,...max.map((v,i)=>v-min[i])]};
+}
+function depthAtClosure(scene,project,approach,facing){
+ if(!scene.oa||scene.angle!==180||approach?.angle!==179)return project;
+ const layerHeight=new Map();
+ // Keep the exact closed geometry and use the approach only for layer order.
+ for(const face of scene.faces){
+  face.pts.forEach((point,i)=>layerHeight.set(point,Math.sign(facing)*approach.map(face.node,face.paper[i])[2]));
+ }
+ return point=>{const [x,y,z]=project(point);return [x,y,layerHeight.get(point)??z]};
+}
+function stepModelProject(scenes){
+ const raw=p=>cameraPoint(p,[200,200,0],homeYaw,homePitch);
+ const points=scenes.flatMap(scene=>scene.faces.flatMap(face=>face.pts.map(raw)));
+ const min=[0,1].map(i=>Math.min(...points.map(p=>p[i])));
+ const max=[0,1].map(i=>Math.max(...points.map(p=>p[i])));
+ const scale=360/Math.max(1,...max.map((v,i)=>v-min[i]));
+ return p=>{const [x,y,z]=raw(p);return [200+(x-(min[0]+max[0])/2)*scale,200-(y-(min[1]+max[1])/2)*scale,z/900]};
+}
+function stepModelPreview(svg,scene,source,project,highlight,approach){
+ const projected=depthAtClosure(scene,project,approach,Math.cos(homePitch));
+ const visible=RV.visible(scene,projected);
+ svgScene(svg,scene,projected,false,source,highlight,visible,false);
+ const edges=element('g');
+ renderModelEdges(edges,scene,visible,projected,source,highlight);
+ svg.append(edges);
+}
 function renderModel(){
- const view=workflow?.view(angle),scene=view?.scene||SF.scene(prepared,angle,enabled,{secondAngle,localAngle,innerAngles}),source=view?.source||prepared;
- frameModel(scene);
- canvas.dataset.innerAngles=JSON.stringify(innerAngles);canvas.dataset.angle=String(scene.angle??angle);canvas.dataset.secondAngle=String(secondAngle);canvas.dataset.localAngle=String(localAngle);canvas.dataset.localFold=String(enabled);canvas.dataset.pieces=String(SF.readyCount(prepared.fold)+prepared.local.panels.length);
- if(!gl){svgScene($('#modelFallback'),scene,p=>{const q=rightProject(p);return [200+q[0]*200,200-q[1]*200,-q[2]]},false,source,view?.highlight||[]);return}
- const size=Math.max(400,Math.round(canvas.clientWidth*(devicePixelRatio||1)));if(canvas.width!==size||canvas.height!==size){canvas.width=size;canvas.height=size}
- gl.viewport(0,0,size,size);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
- // Resolve visibility from the same mesh as the left view, including coincident closed paper layers.
- gl.disable(gl.DEPTH_TEST);
- const visible=RV.visible(scene,p=>{const q=rightProject(p);return [q[0],q[1],-q[2]]});
- for(const item of visible)for(const poly of item.visible){const ids=G.triangulate(poly);draw(ids.map(i=>poly[i]),rgb(skin?modelPaperColor(item.face):faceColor(item.face)),gl.TRIANGLES)}
- for(const item of visible){if(!item.visible.length)continue;for(const line of source.lines){const trace=SF.trace(item.face,line);if(!trace)continue;const [a,b]=trace.map(rightProject);for(const poly of item.visible){const part=SF.segment(a.slice(0,2),b.slice(0,2),poly);if(part)draw(part,rgb(modelColors[line.kind]),gl.LINES)}}}
+ const view=workflow?.view(angle),actualScene=view?.scene||SF.scene(prepared,angle,enabled,{secondAngle,localAngle,innerAngles}),source=view?.source||prepared;
+ const scene=actualScene;
+ const closed=scene.oa&&scene.angle===180;
+ const facing=Math.cos(pitch);
+ frameModel(actualScene);
+ canvas.dataset.innerAngles=JSON.stringify(innerAngles);canvas.dataset.angle=String(actualScene.angle??angle);canvas.dataset.secondAngle=String(secondAngle);canvas.dataset.localAngle=String(localAngle);canvas.dataset.localFold=String(enabled);canvas.dataset.pieces=String(SF.readyCount(prepared.fold)+prepared.local.panels.length);
+ const edgeOverlay=$('#modelPaperInk'),highlight=view?.highlight||[];
+ const toViewBox=([x,y])=>[200+x*200,200-y*200];
+ const project=depthAtClosure(scene,p=>{
+  const q=rightProject(p);
+  return [...toViewBox(q),-q[2]];
+ },closed?workflow.view(179)?.scene:null,facing);
+ const edgeOn=closed&&Math.abs(facing)<1e-8;
+ const visible=edgeOn?[]:RV.visible(scene,project);
+ if(!gl){
+  svgScene($('#modelFallback'),scene,project,false,source,highlight,visible,!edgeOverlay);
+ }else{
+  const size=Math.max(400,Math.round(canvas.clientWidth*(devicePixelRatio||1)));if(canvas.width!==size||canvas.height!==size){canvas.width=size;canvas.height=size}
+  gl.viewport(0,0,size,size);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.DEPTH_TEST);
+  for(const item of visible)for(const poly of item.visible){
+   const ids=G.triangulate(poly);
+   draw(ids.map(i=>[poly[i][0]/200-1,1-poly[i][1]/200]),rgb(skin?modelPaperColor(item.face):faceColor(item.face)),gl.TRIANGLES);
+  }
+ }
+ if(!edgeOverlay)return;
+ if(edgeOn){
+  const segments=scene.faces.map(face=>{
+   const points=face.pts.map(project).sort((a,b)=>a[0]-b[0]);
+   return 'M'+path([points[0]])+'L'+path([points.at(-1)]);
+  });
+  edgeOverlay.replaceChildren(element('path',{d:segments.join(' '),fill:'none',stroke:'#6b6255',
+   'stroke-width':1.35,'vector-effect':'non-scaling-stroke','data-model-edge':'border'}));
+ }else renderModelEdges(edgeOverlay,scene,visible,project,source,highlight,undefined,selected);
 }
 function crossingFlap(){return prepared.local.panels.some(p=>p.crossesGlobal)}
 function limits(){if(workflowSettings.oaActive)return 180;const max=prepared.fold?(enabled?F.maxAngle(prepared.fold):180):90;return prepared.fold&&crossingFlap()&&localAngle>0?Math.min(90,max):max}
@@ -187,6 +381,24 @@ function addLine(a,b,sa=startScreen,sb=null){
  startScreen=null;change(through?'这一笔已记录到 '+added.length+' 段原纸切折线上。修改或删除整纸折轴不会改写这些线。':'线条已保存；交点会自动拆分并参与连接。',true);
 }
 function svgPoint(e){const p=paper.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(paper.getScreenCTM().inverse());return [q.x,q.y]}
+function nearestPaperLine(event){
+ const [x,y]=svgPoint(event),matrix=paper.getScreenCTM();
+ let distance=6/Math.hypot(matrix.a,matrix.b),index=-1;
+ for(const hit of paperLineHits){
+  const [[x1,y1],[x2,y2]]=hit.ends;
+  if(x<Math.min(x1,x2)-distance||x>Math.max(x1,x2)+distance||y<Math.min(y1,y2)-distance||y>Math.max(y1,y2)+distance)continue;
+  const ends=hit.ends.map(p=>p.slice(0,2));
+  const segments=hit.visible?hit.visible.map(poly=>SF.segment(...ends,poly)).filter(Boolean):[ends];
+  for(const [[a,b],[c,d]] of segments){
+   const dx=c-a,dy=d-b,length=dx*dx+dy*dy;
+   if(length<1e-8)continue;
+   const t=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/length));
+   const gap=Math.hypot(x-a-t*dx,y-b-t*dy);
+   if(gap<distance){distance=gap;index=hit.index}
+  }
+ }
+ return index;
+}
 function pointAt(e){
  const hit=SF.pick(currentScene,currentProjection||projection,svgPoint(e));if(!hit)return null;
  if(skin?.point)return skin.point(e,hit.point);
@@ -194,18 +406,60 @@ function pointAt(e){
  $('#cursorPosition').textContent='原纸位置 '+p.map(v=>Math.round(v)).join(', ');
  return p;
 }
-paper.addEventListener('pointerdown',e=>{if(skin?.pointerDown(e))return;if(workflow?.locked())return;if(mode!=='draw'||e.button!==0)return;const p=pointAt(e);if(!p)return;cancelAnimationFrame(animation);gesture={a:p,screen:svgPoint(e),x:e.clientX,y:e.clientY,moved:false};paper.setPointerCapture(e.pointerId)});
+let eraseStroke=null;
+function traceEraser(e){
+ const stroke=eraseStroke;
+ if(!stroke||stroke.pointer!==e.pointerId)return;
+ const dx=e.clientX-stroke.x,dy=e.clientY-stroke.y;
+ const samples=Math.max(1,Math.ceil(Math.hypot(dx,dy)/3));
+ for(let i=1;i<=samples;i++){
+  const index=nearestPaperLine({clientX:stroke.x+dx*i/samples,clientY:stroke.y+dy*i/samples});
+  if(index<0||stroke.lines.has(lines[index]))continue;
+  stroke.lines.add(lines[index]);
+  for(const path of paper.querySelectorAll('[data-line="'+index+'"]'))path.setAttribute('data-erase-pending','');
+ }
+ stroke.x=e.clientX;stroke.y=e.clientY;
+}
+function endEraser(e,commit){
+ if(!eraseStroke||eraseStroke.pointer!==e.pointerId)return;
+ const pending=eraseStroke.lines;
+ eraseStroke=null;
+ for(const path of paper.querySelectorAll('[data-erase-pending]'))path.removeAttribute('data-erase-pending');
+ if(commit&&mode==='erase'&&!workflow?.locked()){
+  const remaining=lines.filter(line=>!pending.has(line)),count=lines.length-remaining.length;
+  if(count){save();lines=remaining;change('已擦除 '+count+' 条线。',true)}
+ }
+}
+paper.addEventListener('pointerdown',e=>{
+ if(skin?.pointerDown(e)||workflow?.locked()||e.button!==0)return;
+ if(mode==='erase'){
+  if(eraseStroke)return;
+  eraseStroke={pointer:e.pointerId,x:e.clientX,y:e.clientY,lines:new Set()};
+  paper.setPointerCapture(e.pointerId);traceEraser(e);return;
+ }
+ if(mode!=='draw')return;
+ const p=pointAt(e);if(!p)return;cancelAnimationFrame(animation);gesture={a:p,screen:svgPoint(e),x:e.clientX,y:e.clientY,moved:false};paper.setPointerCapture(e.pointerId);
+});
 paper.addEventListener('pointermove',e=>{
- if(skin?.pointerMove(e)||workflow?.locked()||mode!=='draw')return;const p=pointAt(e);
+ if(skin?.pointerMove(e)||workflow?.locked())return;
+ if(mode==='erase'){traceEraser(e);return}
+ if(mode!=='draw')return;const p=pointAt(e);
  if(gesture&&Math.hypot(e.clientX-gesture.x,e.clientY-gesture.y)>6){gesture.moved=true;start=gesture.a}
  hover=p;if(start)renderPaper();
 });
-paper.addEventListener('pointerup',e=>{if(skin?.pointerUp(e))return;if(!gesture)return;const g=gesture;gesture=null;if(g.moved){const p=pointAt(e);ignoreClick=performance.now()+300;addLine(g.a,p,g.screen,svgPoint(e))}});
-paper.addEventListener('pointercancel',()=>{gesture=null;start=null;hover=null;renderPaper()});
-paper.addEventListener('click',e=>{if(workflow?.locked())return;
- if(performance.now()<ignoreClick)return;
+paper.addEventListener('pointerup',e=>{if(eraseStroke?.pointer===e.pointerId){traceEraser(e);endEraser(e,true);return}if(skin?.pointerUp(e))return;if(!gesture)return;const g=gesture;gesture=null;if(g.moved){const p=pointAt(e);ignoreClick=performance.now()+300;addLine(g.a,p,g.screen,svgPoint(e))}});
+paper.addEventListener('pointercancel',e=>{endEraser(e,false);gesture=null;start=null;hover=null;renderPaper()});
+paper.addEventListener('lostpointercapture',e=>endEraser(e,false));
+paper.addEventListener('click',e=>{
+ if(mode==='erase'||performance.now()<ignoreClick)return;
+ const locked=workflow?.locked();
+ if(mode==='select'||locked){
+  const line=nearestPaperLine(e);
+  if(line>=0)mode='select';
+  if(selected!==line){selected=line;render()}
+  return;
+ }
  if(mode==='remove'){const hit=SF.pick(currentScene,currentProjection||projection,svgPoint(e));if(!hit)return;const cells=SF.captureRemoval(prepared,hit.face.region);if(cells.length){save();removedAreas.push(...cells);removedCount++;change('所选纸片已移除。继续切割或修改线条，已经挖空的位置仍会保留。')}return}
- if(mode==='select'){const line=e.target.closest('[data-line]');selected=line?Number(line.dataset.line):-1;render();return}
  const p=pointAt(e);if(!p){$('#drawStatus').textContent='这里没有纸面。请在纸张上落笔；若纸面侧向太薄，可稍微调整折叠角度。';return}
  if(!start){start=p;startScreen=svgPoint(e);hover=null;$('#drawStatus').textContent='起点已选，请点击终点。';renderPaper()}else addLine(start,p,startScreen,svgPoint(e));
 });
@@ -243,6 +497,9 @@ document.addEventListener('keydown',e=>{
  if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();deleteSelected()}
 });
 const wrap=$('#modelWrap'),modelPane=wrap.parentElement;
+function dragOrbit(camera,dx,dy){
+ return {yaw:camera.yaw-dx*.009,pitch:Math.max(.015,Math.min(Math.PI-.015,camera.pitch-dy*.009))};
+}
 function endOrbit(e){
  if(!orbit||(e.pointerId!==undefined&&e.pointerId!==orbit.id))return;
  const id=orbit.id;orbit=null;modelPane.classList.remove('orbiting');
@@ -261,7 +518,7 @@ modelPane.addEventListener('pointermove',e=>{
   const size=Math.max(1,wrap.getBoundingClientRect().width);
   viewPan=[orbit.pan[0]+2*dx/size,orbit.pan[1]-2*dy/size];
  }else{
-  yaw=orbit.yaw-dx*.009;pitch=Math.max(.015,Math.min(Math.PI-.015,orbit.pitch-dy*.009));
+  ({yaw,pitch}=dragOrbit(orbit,dx,dy));
  }
  renderModel();
 });
@@ -281,7 +538,7 @@ $('#importProject').onclick=()=>$('#projectFile').click();
 $('#projectFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{
  if(file.size>5e6)throw Error('size');const data=JSON.parse(await file.text());if(data.format!=='paper-workbench'||![undefined,1,2,3,4,5].includes(data.version))throw Error('format');validateState(data);save();restore(data);change('已载入纸样；切线、孔洞和折叠角度已恢复。');
 }catch{$('#drawStatus').textContent='无法读取这个纸雕工程，当前纸样未被替换。请使用本工作台保存的 JSON。'}e.target.value=''};
-window.FolioBloom={editor:{attach(handler){skin=handler;render()},info:()=>({selected,mode,kind,locked:!!workflow?.locked(),start,currentProjection,currentScene}),select(i){selected=i;mode='select';start=null;hover=null;render()},updateLine(i,l){if(workflow?.locked())return;const next=clone(lines);next[i]={...next[i],...l};try{validateState({...snapshot(),lines:next})}catch{return false}save();lines=next;prepare();selected=i;render('已更新线条。');return true},load(data){validateState(data);save();restore(data);mode='draw';selected=-1;change('已载入三层验证纸样。')},cancelClick(){ignoreClick=performance.now()+350;gesture=null;start=null;hover=null},rawPoint:e=>{const hit=SF.pick(currentScene,currentProjection,svgPoint(e));return hit?.point},screenFor,svgPoint,undo,redo},preview:(svg,scene,project,source,highlight)=>svgScene(svg,scene,project,false,source,highlight),rightProjection:p=>{const q=rightProject(p);return [200+q[0]*200,200-q[1]*200,-q[2]]},state:snapshot,prepared:()=>prepared,projection:()=>projection,render,finishRange:()=>{finishRange();render()},attach:handler=>{workflow=handler;workflow.invalidate();render()},range:(which,value,id)=>{beginRange(id);if(which==='angle')angleTo(value)},apply:values=>{save();if(values.workflowSettings)workflowSettings=clone(values.workflowSettings);for(const [key,value]of Object.entries(values)){if(key==='angle')angle=value;if(key==='localAngle')localAngle=value;if(key==='secondAngle')secondAngle=value;if(key==='enabled')enabled=value;}render()}};
+window.FolioBloom={editor:{attach(handler){skin=handler;render()},info:()=>({selected,mode,kind,locked:!!workflow?.locked(),start,currentProjection,currentScene}),eraseMode(){if(workflow?.locked())return;mode='erase';gesture=null;start=null;hover=null;selected=-1;render()},select(i){selected=i;mode='select';start=null;hover=null;render()},updateLine(i,l){if(workflow?.locked())return;const next=clone(lines);next[i]={...next[i],...l};try{validateState({...snapshot(),lines:next})}catch{return false}save();lines=next;prepare();selected=i;render('已更新线条。');return true},load(data){validateState(data);save();restore(data);mode='draw';selected=-1;change('已载入三层验证纸样。')},cancelClick(suppressMs=350){ignoreClick=performance.now()+suppressMs;gesture=null;start=null;hover=null},rawPoint:e=>{const hit=SF.pick(currentScene,currentProjection,svgPoint(e));return hit?.point},screenFor,svgPoint,undo,redo},preview:(svg,scene,project,source,highlight)=>svgScene(svg,scene,project,false,source,highlight),rightProjection:p=>{const q=rightProject(p);return [200+q[0]*200,200-q[1]*200,-q[2]]},state:snapshot,cameraPoint,dragOrbit,redrawPaper:renderPaper,startSteps:()=>workflow.startSteps(),stepsForExport:()=>workflow.stepsForExport(),setPaperWidth,exportFormedDrawing,stepModelProject,stepModelPreview,prepared:()=>prepared,projection:()=>projection,render,finishRange:()=>{finishRange();render()},attach:handler=>{workflow=handler;workflow.invalidate();render()},range:(which,value,id)=>{beginRange(id);if(which==='angle')angleTo(value)},apply:values=>{save();if(values.workflowSettings)workflowSettings=clone(values.workflowSettings);for(const [key,value]of Object.entries(values)){if(key==='angle')angle=value;if(key==='localAngle')localAngle=value;if(key==='secondAngle')secondAngle=value;if(key==='enabled')enabled=value;}render()}};
 new ResizeObserver(()=>renderModel()).observe(canvas);
 try{const old=JSON.parse(localStorage.getItem('paper-studio-manual-v3'));if(old?.drafts)for(const [id,state]of old.drafts)if(templates[id]){try{validateState(state);drafts.set(id,state)}catch{}};if(templates[old?.active])active=old.active}catch{}
 const initial=active;active='blank';load(initial,true);
